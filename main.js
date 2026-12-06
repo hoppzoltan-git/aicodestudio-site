@@ -5,36 +5,35 @@
  * TODO before launch: replace the "#" links below with the real Gumroad URLs.
  */
 const CONFIG = {
-  freeKitUrl: "#", // Gumroad link of the free ($0) starter kit
+  // Gumroad links of the three WP Ship Kit plans
+  checkout: { core: "#", pro: "#", mentor: "#" },
 };
 
 const PRODUCTS = [
   {
-    id: "wp-ship-kit", name: "WP Ship Kit", status: "early access", live: true, price: "from $99.99",
+    id: "wp-ship-kit", name: "WP Ship Kit", status: "early access", live: true, price: "from $49.99",
     tagline: "Build and hand over client WordPress sites with AI, git and one-click deploys. Written for complete beginners.",
     features: ["61 tested prompts", "Scripts + GitHub template", "AI chatbot module", "Client negotiation playbook"],
     out: ["61 prompts", "scripts + github template", "ai chatbot module", "client playbook"],
     result: "ready: your first client site this weekend.",
-    cta: "Get WP Ship Kit", href: "#", // Gumroad link of WP Ship Kit
-    note: "Pro $99.99 · Mentor $199 · 14-day refund",
+    cta: "See the plans", href: "#scene-4", go: 4,
+    note: "Core $49.99 · Pro $99.99 · Mentor $199",
   },
   {
-    id: "ai-video-workflow", name: "AI Video Workflow", status: "in the lab", live: false, price: "coming soon",
+    id: "ai-video-workflow", name: "AI Video Workflow", status: "in the lab", live: false, price: "",
     tagline: "Make tutorial and social videos with AI voice, AI avatars and screen capture, then sell video to your clients.",
     features: ["Script prompts", "AI voice setup", "Avatar intros", "Client video offer"],
     out: ["script prompts", "ai voice presets", "avatar intros"],
-    result: "status: in the lab. get the free kit to hear first.",
-    cta: "Get notified", href: "#scene-4", go: 4,
-    note: "Free-kit subscribers hear first",
+    result: "status: in the lab.",
+    note: "",
   },
   {
-    id: "client-kit", name: "Client Kit", status: "planned", live: false, price: "coming soon",
+    id: "client-kit", name: "Client Kit", status: "planned", live: false, price: "",
     tagline: "Discovery questions, proposals and objection replies for freelancers who hate selling.",
     features: ["Discovery call script", "Proposal prompts", "Objection replies", "Practice with AI"],
     out: ["discovery script", "proposal prompts", "objection replies"],
-    result: "status: planned. included in WP Ship Kit Pro today.",
-    cta: "Get notified", href: "#scene-4", go: 4,
-    note: "Already inside WP Ship Kit Pro",
+    result: "status: planned.",
+    note: "",
   },
 ];
 
@@ -184,9 +183,16 @@ function renderDetail() {
   const ul = detail.querySelector(".feats");
   p.features.forEach((f) => { const li = document.createElement("li"); li.textContent = f; ul.appendChild(li); });
   const a = detail.querySelector("a");
-  a.textContent = p.cta; a.href = p.href;
-  if (p.go !== undefined) a.dataset.go = p.go;
-  else a.rel = "noopener";
+  if (p.cta) {
+    a.textContent = p.cta; a.href = p.href;
+    if (p.go !== undefined) a.dataset.go = p.go;
+    else a.rel = "noopener";
+  } else {
+    // not out yet: a plain "coming soon" label, no sign-up
+    const s = document.createElement("span");
+    s.className = "soon mono"; s.textContent = "Coming soon";
+    a.replaceWith(s);
+  }
   detail.querySelector(".note").textContent = p.note;
   detail.classList.remove("swap"); void detail.offsetWidth; detail.classList.add("swap");
 }
@@ -196,6 +202,6 @@ function select(i, focus) {
 }
 
 /* ---------- boot ---------- */
-document.getElementById("freeKitLink").href = CONFIG.freeKitUrl;
+document.querySelectorAll("[data-plan]").forEach((a) => { a.href = CONFIG.checkout[a.dataset.plan]; });
 renderList(); renderDetail();
 applyMode();

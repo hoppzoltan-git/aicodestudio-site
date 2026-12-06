@@ -16,8 +16,7 @@ Plain HTML, CSS and JavaScript. No build step.
 
 In `main.js`, replace the `#` links with the real Gumroad URLs:
 
-- `CONFIG.freeKitUrl` — the free ($0) starter kit
-- `PRODUCTS[0].href` — WP Ship Kit
+- `CONFIG.checkout.core / .pro / .mentor` — the three WP Ship Kit plans
 
 ## Add a new product
 

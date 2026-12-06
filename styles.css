@@ -236,6 +236,31 @@ body[data-scene="3"] #room,body[data-scene="4"] #room,body[data-scene="5"] #room
   .stage-mode .hint{bottom:10px}
 }
 
+/* pricing */
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:8px}
+.tier{background:var(--surface-raised);border:1px solid var(--line);border-radius:var(--radius-lg);padding:24px;display:flex;flex-direction:column;gap:14px}
+.tier-hi{border-color:var(--signal);box-shadow:0 0 0 1px var(--signal-soft) inset}
+.tier-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.tier h3{font-size:24px;line-height:30px;margin:0}
+.tier .price{font-family:var(--mono);color:var(--signal);font-size:18px}
+.tier-sub{margin:0;color:var(--ink-muted);font-size:15px;line-height:22px}
+.tier ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:13px;line-height:19px;flex:1}
+.tier li::before{content:"+ ";color:var(--signal)}
+.tier .btn{justify-content:center}
+.tier .note{text-align:center;margin-top:-4px}
+.soon{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px dashed var(--line);border-radius:12px;color:var(--ink-muted);font-size:14px}
+@media (max-width:900px){
+  .tiers{grid-template-columns:1fr;gap:10px}
+  .stage-mode .tier{padding:12px 14px;gap:8px;display:grid;grid-template-columns:1fr auto;align-items:center}
+  .stage-mode .tier-head{grid-column:1/-1}
+  .stage-mode .tier h3{font-size:18px;line-height:22px}
+  .stage-mode .tier .price{font-size:15px}
+  .stage-mode .tier-sub{font-size:13px;line-height:18px}
+  .stage-mode .tier ul{display:none}
+  .stage-mode .tier .btn{min-height:38px;padding:0 14px;font-size:13px}
+  .stage-mode .tier .note{grid-column:1/-1;text-align:left;margin:0;font-size:11px}
+}
+
 /* ---- photoreal office (photo.js) ----
    Only transform and opacity animate here, so the GPU does all the work. */
 #photo{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#07090c;opacity:0;transition:opacity 1s var(--ease);contain:strict}
