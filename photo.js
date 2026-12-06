@@ -15,6 +15,13 @@ const PHOTO = {
     { fx: 0.47, fy: 0.47, z: 1.85 }, // over the left shoulder
     { fx: 0.40, fy: 0.458, z: 2.9 }, // into the screen
   ],
+  // Portrait phones see a narrow slice of the photo, so they get their own path.
+  keysPortrait: [
+    { fx: 0.66, fy: 0.45, z: 1.00 }, // the person
+    { fx: 0.58, fy: 0.45, z: 1.12 }, // closer
+    { fx: 0.335, fy: 0.45, z: 1.22 }, // past the left shoulder
+    { fx: 0.40, fy: 0.458, z: 1.30 }, // the screen
+  ],
   // On narrow portrait screens, keep the subject in the top half.
   mobileShiftY: 0.10,
 };
@@ -39,8 +46,9 @@ else {
     const vw = innerWidth, vh = innerHeight;
     const iw = img.naturalWidth, ih = img.naturalHeight;
     const cover = Math.max(vw / iw, vh / ih);
-    const k = PHOTO.keys[Math.min(scene, PHOTO.keys.length - 1)];
     const portrait = vh > vw;
+    const keys = portrait ? PHOTO.keysPortrait : PHOTO.keys;
+    const k = keys[Math.min(scene, keys.length - 1)];
     const s = cover * k.z;
     const W = iw * s, H = ih * s;
     // Centre the focal point; on portrait phones push it up a little.
