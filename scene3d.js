@@ -410,7 +410,7 @@ function frame(now) {
 
   const cam = camAt(camT);
   const sway = Math.max(0, 1 - camT / 2.6);
-  if (small()) { cam.tgt[0] = 0; cam.fov += 14 * sway; }
+  if (small()) { cam.tgt[0] = 0; cam.fov += 22 * sway; cam.tgt[1] -= 0.28 * sway; } // phones: wider, subject in the top half
   camera.position.set(cam.pos[0] + smx * 0.18 * sway + Math.sin(t * 0.35) * 0.015 * sway, cam.pos[1] - smy * 0.08 * sway + Math.sin(t * 0.5) * 0.006 * sway, cam.pos[2]);
   camera.lookAt(cam.tgt[0], cam.tgt[1], cam.tgt[2]);
   if (camera.fov !== cam.fov) { camera.fov = cam.fov; camera.updateProjectionMatrix(); }

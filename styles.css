@@ -184,3 +184,13 @@ html:not(.stage-mode) #room{opacity:.45}
 /* inside the screen the 3D room softens behind the content */
 #room{transition:filter 1.2s var(--ease)}
 body[data-scene="3"] #room,body[data-scene="4"] #room,body[data-scene="5"] #room{filter:blur(2px) brightness(.5)}
+/* phones: the 3D room is the picture, text sits on a dark fade at the bottom */
+@media (max-width:900px){
+  html.has-3d body{background-image:none}
+  html:not(.stage-mode) #room{opacity:1}
+  html:not(.stage-mode) .story{justify-content:flex-end;padding-bottom:40px}
+  html:not(.stage-mode) .story .wrap{padding:0}
+  html:not(.stage-mode) .story-copy{padding:96px clamp(16px,4vw,48px) 8px;background:linear-gradient(to top,rgba(7,9,13,.97) 0%,rgba(7,9,13,.9) 60%,rgba(7,9,13,0) 100%)}
+  html:not(.stage-mode) .room-cap{display:none}
+  html:not(.stage-mode) .screen{background:rgba(7,9,13,.55)}
+}
