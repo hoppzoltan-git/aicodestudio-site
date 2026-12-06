@@ -164,12 +164,20 @@ html:not(.stage-mode) .art{opacity:.35}
 }
 html:not(.stage-mode) .hud{display:none}
 
-/* the code skull */
-#skull{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
-.hero{grid-template-columns:minmax(0,560px) 1fr}
-.skull-cap{position:absolute;right:clamp(16px,4vw,48px);bottom:84px;margin:0;font-size:12px;line-height:18px;color:var(--ink-muted);text-align:right}
-html:not(.stage-mode) .skull-cap{position:static;text-align:left;margin-top:28px}
-@media (max-width:900px){.hero{grid-template-columns:1fr}}
+/* the code office */
+#room{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
+.stage-mode .story{align-items:flex-end;padding-bottom:96px}
+.story-copy{max-width:520px;padding:28px 28px 28px 0;background:radial-gradient(120% 120% at 0% 100%,rgba(14,17,22,.92) 40%,rgba(14,17,22,0) 75%)}
+.story h2{font-size:clamp(30px,3.4vw,44px)}
+.room-cap{position:absolute;right:clamp(16px,4vw,48px);bottom:84px;margin:0;font-size:12px;line-height:18px;color:var(--ink-muted);text-align:right}
+html:not(.stage-mode) .room-cap{position:static;text-align:left;margin:20px clamp(16px,4vw,48px) 0}
+/* inside the screen: a faint scanline glass */
+.crt{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity 1.2s var(--ease);background:repeating-linear-gradient(to bottom,rgba(184,243,90,.035) 0 1px,transparent 1px 3px),radial-gradient(130% 100% at 50% 50%,transparent 60%,rgba(0,0,0,.55))}
+body[data-scene="3"] .crt,body[data-scene="4"] .crt,body[data-scene="5"] .crt{opacity:1}
+.stage-mode .screen.active{transition-delay:.55s}
 .split{grid-template-columns:minmax(0,620px) 1fr}
 .split .list{margin-top:28px;max-width:520px}
 @media (max-width:900px){.split{grid-template-columns:1fr}}
+html:not(.stage-mode) .scene{flex-direction:column;justify-content:center;align-items:stretch}
+html:not(.stage-mode) #room{opacity:.45}
+@media (max-width:900px){.story-copy{padding-right:0;max-width:none}}

@@ -1,15 +1,15 @@
 # AI Code Studio — website
 
-One-screen site for AI Code Studio. On desktop, the wheel, arrow keys, swipe or the dots switch between four scenes with animation; on phones and short screens it falls back to snap scrolling.
+One-screen site for AI Code Studio. An office at night, drawn live in code characters: a person sits with their back to us at a workstation. Each scroll moves the camera closer; the third one goes over their left shoulder and into the monitor, where the rest of the site lives. On phones and short screens it falls back to snap scrolling.
 
 Plain HTML, CSS and JavaScript. No build step.
 
 ## Files
 
-- `index.html` — markup of the four scenes
+- `index.html` — markup of the six scenes (three in the room, three inside the screen)
 - `styles.css` — design tokens from the AI Code Studio design system, layout and animations
 - `main.js` — scene switching and the product shelf
-- `skull.js` — the hero: a human skull ray-marched in WebGL and drawn in code characters (no images or 3D models)
+- `office.js` — the 3D office: a signed-distance scene ray-marched in WebGL and drawn as code characters (no images or 3D models), plus the camera path
 - `favicon.svg` — the AI Code Studio mark
 
 ## Before launch

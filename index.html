@@ -17,10 +17,11 @@
 </head>
 <body data-scene="0">
 
-<a class="skip" href="#scene-1">Skip to products</a>
+<a class="skip" href="#scene-3" data-go="3">Skip to products</a>
 
-<!-- A human skull, ray-marched and drawn in code characters (skull.js) -->
-<canvas id="skull" aria-hidden="true"></canvas>
+<!-- An office at night, ray-marched and drawn in code characters (office.js) -->
+<canvas id="room" aria-hidden="true"></canvas>
+<div class="crt" aria-hidden="true"></div>
 
 <header class="top">
   <a class="brand" href="#scene-0" data-go="0">
@@ -28,33 +29,53 @@
     <span>AI Code Studio</span>
   </a>
   <nav class="nav" aria-label="Main">
-    <a href="#scene-1" data-go="1">Products</a>
-    <a href="#scene-2" data-go="2">Free kit</a>
-    <a href="#scene-3" data-go="3">How we build</a>
-    <a class="btn btn-primary" href="#scene-2" data-go="2">Get the free kit</a>
+    <a href="#scene-3" data-go="3">Products</a>
+    <a href="#scene-4" data-go="4">Free kit</a>
+    <a href="#scene-5" data-go="5">How we build</a>
+    <a class="btn btn-primary" href="#scene-4" data-go="4">Get the free kit</a>
   </nav>
 </header>
 
 <main class="stage" id="stage">
 
-  <!-- Scene 0: hero -->
-  <section class="scene" id="scene-0" data-cmd="aics --hello" aria-label="Introduction">
-    <div class="wrap hero">
-      <div class="hero-copy">
+  <!-- Scenes 0–2: the camera walks up to the desk -->
+  <section class="scene story" id="scene-0" data-cmd="aics --hello" aria-label="Introduction">
+    <div class="wrap">
+      <div class="story-copy">
         <p class="eyebrow r" style="--i:0">// a studio for practical AI tools</p>
         <h1 class="r" style="--i:1">Ship real work<br>with AI.</h1>
-        <p class="lead r" style="--i:2">Kits of tested prompts, scripts and templates for freelancers who want to build, deliver and get paid. No hype, no magic buttons: a workflow you can repeat.</p>
+        <p class="lead r" style="--i:2">Kits of tested prompts, scripts and templates for freelancers who want to build, deliver and get paid.</p>
         <div class="row r" style="--i:3">
-          <a class="btn btn-primary" href="#scene-1" data-go="1">Browse the kits</a>
-          <a class="btn btn-ghost" href="#scene-2" data-go="2">Start free</a>
+          <a class="btn btn-primary" href="#scene-3" data-go="3">Browse the kits</a>
+          <a class="btn btn-ghost" href="#scene-4" data-go="4">Start free</a>
         </div>
       </div>
-      <p class="skull-cap mono r" style="--i:4" aria-hidden="true">// no images. a skull made of math,<br>// drawn in code. move your mouse.</p>
+    </div>
+    <p class="room-cap mono r" style="--i:4" aria-hidden="true">// no images. this room is math, drawn in code.<br>// scroll to get closer.</p>
+  </section>
+
+  <section class="scene story" id="scene-1" data-cmd="date  # 23:04" aria-label="The late night">
+    <div class="wrap">
+      <div class="story-copy">
+        <p class="eyebrow r" style="--i:0">// 23:04</p>
+        <h2 class="r" style="--i:1">The client wants it live by Monday.</h2>
+        <p class="lead r" style="--i:2">You know your way around WordPress. What you don't have yet is a system you can repeat for every client.</p>
+      </div>
     </div>
   </section>
 
-  <!-- Scene 1: product shelf -->
-  <section class="scene" id="scene-1" data-cmd="aics list --kits" aria-label="Products">
+  <section class="scene story" id="scene-2" data-cmd="aics install wp-ship-kit" aria-label="Over the shoulder">
+    <div class="wrap">
+      <div class="story-copy">
+        <p class="eyebrow r" style="--i:0">// 23:05</p>
+        <h2 class="r" style="--i:1">So you open the terminal.</h2>
+        <p class="lead r" style="--i:2">One kit. Tested prompts, deploy scripts and the client playbook. Scroll once more and step inside.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scenes 3–5: inside the screen -->
+  <section class="scene screen" id="scene-3" data-cmd="aics list --kits" aria-label="Products">
     <div class="wrap">
       <p class="eyebrow r" style="--i:0">// the shelf</p>
       <h2 class="r" style="--i:1">One studio. Many kits.</h2>
@@ -65,8 +86,7 @@
     </div>
   </section>
 
-  <!-- Scene 2: free kit -->
-  <section class="scene" id="scene-2" data-cmd="aics get free-kit" aria-label="Free kit">
+  <section class="scene screen" id="scene-4" data-cmd="aics get free-kit" aria-label="Free kit">
     <div class="wrap split">
       <div>
         <p class="eyebrow r" style="--i:0">// free starter kit</p>
@@ -87,8 +107,7 @@
     </div>
   </section>
 
-  <!-- Scene 3: principles + footer -->
-  <section class="scene" id="scene-3" data-cmd="aics --principles" aria-label="How we build">
+  <section class="scene screen" id="scene-5" data-cmd="aics --principles" aria-label="How we build">
     <div class="wrap">
       <p class="eyebrow r" style="--i:0">// how we build</p>
       <div class="cols">
@@ -119,18 +138,20 @@
 
 <!-- Progress + scene navigation -->
 <div class="hud mono" aria-hidden="true">
-  <span id="hudCount">01 / 04</span>
+  <span id="hudCount">01 / 06</span>
   <span class="hud-cmd"><b>$</b> <span id="hudCmd"></span><i class="caret"></i></span>
 </div>
 <nav class="dots" aria-label="Sections">
   <button type="button" data-go="0" aria-label="Introduction"></button>
-  <button type="button" data-go="1" aria-label="Products"></button>
-  <button type="button" data-go="2" aria-label="Free kit"></button>
-  <button type="button" data-go="3" aria-label="How we build"></button>
+  <button type="button" data-go="1" aria-label="The late night"></button>
+  <button type="button" data-go="2" aria-label="Over the shoulder"></button>
+  <button type="button" data-go="3" aria-label="Products"></button>
+  <button type="button" data-go="4" aria-label="Free kit"></button>
+  <button type="button" data-go="5" aria-label="How we build"></button>
 </nav>
 <div class="hint mono" id="hint" aria-hidden="true">scroll ↓</div>
 
-<script src="/skull.js" defer></script>
+<script src="/office.js" defer></script>
 <script src="/main.js" defer></script>
 </body>
 </html>

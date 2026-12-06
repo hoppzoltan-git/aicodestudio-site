@@ -24,7 +24,7 @@ const PRODUCTS = [
     features: ["Script prompts", "AI voice setup", "Avatar intros", "Client video offer"],
     out: ["script prompts", "ai voice presets", "avatar intros"],
     result: "status: in the lab. get the free kit to hear first.",
-    cta: "Get notified", href: "#scene-2", go: 2,
+    cta: "Get notified", href: "#scene-4", go: 4,
     note: "Free-kit subscribers hear first",
   },
   {
@@ -33,7 +33,7 @@ const PRODUCTS = [
     features: ["Discovery call script", "Proposal prompts", "Objection replies", "Practice with AI"],
     out: ["discovery script", "proposal prompts", "objection replies"],
     result: "status: planned. included in WP Ship Kit Pro today.",
-    cta: "Get notified", href: "#scene-2", go: 2,
+    cta: "Get notified", href: "#scene-4", go: 4,
     note: "Already inside WP Ship Kit Pro",
   },
 ];
@@ -68,7 +68,7 @@ function go(n, { fromScroll = false } = {}) {
   const prev = current;
   current = n;
   document.body.dataset.scene = n;
-  if (window.SKULL) window.SKULL.setScene(n);
+  if (window.SCENE3D) window.SCENE3D.setScene(n);
   scenes.forEach((s, i) => {
     s.classList.toggle("active", i === n);
     s.classList.toggle("leaving-up", stage && i === prev && n > prev);
