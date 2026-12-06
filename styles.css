@@ -203,7 +203,13 @@ body[data-scene="3"] #room,body[data-scene="4"] #room,body[data-scene="5"] #room
   .stage-mode .story{align-items:flex-end;padding-bottom:24px}
   .stage-mode .story .wrap{padding:0}
   .stage-mode .story-copy{max-width:none;padding:110px 18px 8px}
-  .stage-mode .room-cap,.stage-mode .dots,.stage-mode .hud{display:none}
+  .stage-mode .room-cap,.stage-mode .hud{display:none}
+  /* slim progress dots on the right edge */
+  .stage-mode .dots{right:0;gap:2px}
+  .stage-mode .dots button{width:18px;height:18px}
+  .stage-mode .dots button::after{width:5px;height:5px;border-radius:3px;background:rgba(233,237,242,.28)}
+  .stage-mode .dots button[aria-current="true"]::after{background:var(--signal);height:16px}
+  .stage-mode .totop{right:14px;bottom:16px;width:42px;height:42px}
   .stage-mode .screen{background:rgba(7,9,13,.55)}
   .stage-mode h1{font-size:40px}
   .stage-mode h2{font-size:27px;margin-bottom:14px}
@@ -235,6 +241,15 @@ body[data-scene="3"] #room,body[data-scene="4"] #room,body[data-scene="5"] #room
   .stage-mode .top .btn{min-height:40px;padding:0 14px;font-size:14px}
   .stage-mode .hint{bottom:10px}
 }
+
+/* back to top: appears once you leave the first scene */
+.totop{all:unset;position:fixed;right:28px;bottom:24px;z-index:21;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+  color:var(--ink);background:rgba(22,27,34,.72);border:1px solid var(--line);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .35s var(--ease),transform .35s var(--ease),border-color .2s,color .2s}
+body[data-scene]:not([data-scene="0"]) .totop{opacity:1;transform:none;pointer-events:auto}
+.totop:hover{border-color:var(--signal);color:var(--signal)}
+.totop:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+html:not(.stage-mode) .totop{display:none}
 
 /* pricing */
 .tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:8px}
