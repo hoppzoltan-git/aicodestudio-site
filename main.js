@@ -5,8 +5,8 @@
  * TODO before launch: replace the "#" links below with the real Gumroad URLs.
  */
 const CONFIG = {
-  // Gumroad links of the three WP Ship Kit plans
-  checkout: { core: "#", pro: "#", mentor: "#" },
+  // Gumroad links of the WP Ship Kit plans (Custom is a quote by email)
+  checkout: { core: "#", pro: "#" },
 };
 
 const PRODUCTS = [
@@ -17,7 +17,7 @@ const PRODUCTS = [
     out: ["61 prompts", "scripts + github template", "ai chatbot module", "client playbook"],
     result: "ready: your first client site this weekend.",
     cta: "See the plans", href: "#scene-4", go: 4,
-    note: "Core $49.99 · Pro $99.99 · Mentor $199",
+    note: "Core $49.99 · Pro $99.99 · Custom on request",
   },
   {
     id: "ai-video-workflow", name: "AI Video Workflow", status: "in the lab", live: false, price: "",

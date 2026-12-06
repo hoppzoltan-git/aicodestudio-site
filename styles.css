@@ -263,6 +263,8 @@ html:not(.stage-mode) .totop{display:none}
 .tier li::before{content:"+ ";color:var(--signal)}
 .tier .btn{justify-content:center}
 .tier .note{text-align:center;margin-top:-4px}
+.tier-custom{background:transparent;border-style:dashed}
+.tier-custom .price{color:var(--ink)}
 .soon{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px dashed var(--line);border-radius:12px;color:var(--ink-muted);font-size:14px}
 @media (max-width:900px){
   .tiers{grid-template-columns:1fr;gap:10px}
