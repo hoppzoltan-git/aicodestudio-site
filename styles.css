@@ -194,3 +194,44 @@ body[data-scene="3"] #room,body[data-scene="4"] #room,body[data-scene="5"] #room
   html:not(.stage-mode) .room-cap{display:none}
   html:not(.stage-mode) .screen{background:rgba(7,9,13,.55)}
 }
+/* phones in paging mode: one screen per scene, nothing to scroll into */
+@media (max-width:900px){
+  html.has-3d body{background-image:none}
+  .stage-mode body{overscroll-behavior:none}
+  .stage-mode .stage{touch-action:none}
+  .stage-mode .scene{padding:76px 0 20px}
+  .stage-mode .story{align-items:flex-end;padding-bottom:24px}
+  .stage-mode .story .wrap{padding:0}
+  .stage-mode .story-copy{max-width:none;padding:110px 18px 8px;background:linear-gradient(to top,rgba(7,9,13,.97) 0%,rgba(7,9,13,.9) 58%,rgba(7,9,13,0) 100%)}
+  .stage-mode .room-cap,.stage-mode .dots,.stage-mode .hud{display:none}
+  .stage-mode .screen{background:rgba(7,9,13,.55)}
+  .stage-mode h1{font-size:40px}
+  .stage-mode h2{font-size:27px;margin-bottom:14px}
+  .stage-mode .eyebrow{margin-bottom:8px;font-size:12px}
+  .stage-mode .lead{font-size:15px;line-height:1.55;margin-top:12px}
+  .stage-mode .row{margin-top:18px}
+  .stage-mode .shelf{gap:12px}
+  .stage-mode .pkgs{flex-direction:row;flex-wrap:wrap;gap:8px}
+  .stage-mode .pkg{padding:9px 12px;border-radius:10px}
+  .stage-mode .pkg:hover{transform:none}
+  .stage-mode .pkg-top{gap:8px}
+  .stage-mode .pkg-name{font-size:14px}
+  .stage-mode .pkg-cmd{display:none}
+  .stage-mode .badge{font-size:10px;padding:2px 6px}
+  .stage-mode .detail{padding:16px;gap:10px;min-height:0}
+  .stage-mode .detail h3{font-size:21px;line-height:26px}
+  .stage-mode .detail p{font-size:14px;line-height:21px}
+  .stage-mode .feats{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .stage-mode .feats li{padding:8px 10px;font-size:12.5px;line-height:17px}
+  .stage-mode .detail .note{font-size:11px}
+  .stage-mode .split .list{margin-top:14px;padding:12px 14px;font-size:13px;line-height:22px}
+  .stage-mode .cols{gap:14px;margin-top:4px}
+  .stage-mode .col{padding-top:10px}
+  .stage-mode .col h3{font-size:16px;line-height:21px;margin-bottom:4px}
+  .stage-mode .col p{font-size:13.5px;line-height:19px}
+  .stage-mode .col .k{margin-bottom:4px;font-size:11px}
+  .stage-mode .foot{margin-top:18px;padding-top:14px;font-size:12px}
+  .stage-mode .top{padding:12px 16px}
+  .stage-mode .top .btn{min-height:40px;padding:0 14px;font-size:14px}
+  .stage-mode .hint{bottom:10px}
+}

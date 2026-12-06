@@ -41,7 +41,8 @@ const PRODUCTS = [
 const root = document.documentElement;
 root.classList.add("js");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const stageQuery = matchMedia("(min-width: 901px) and (min-height: 640px)");
+// every screen size uses scene-by-scene paging; plain scrolling is only the no-JavaScript fallback
+const stageQuery = matchMedia("all");
 const scenes = [...document.querySelectorAll(".scene")];
 const dots = [...document.querySelectorAll(".dots button")];
 const hudCount = document.getElementById("hudCount");
@@ -102,6 +103,10 @@ addEventListener("touchend", (e) => {
   if (Math.abs(dy) > 50) step(dy > 0 ? 1 : -1);
   touchY = null;
 });
+
+/* stop the page itself from scrolling or bouncing on touch screens */
+addEventListener("touchmove", (e) => { if (root.classList.contains("stage-mode")) e.preventDefault(); }, { passive: false });
+if (matchMedia("(pointer: coarse)").matches) hint.textContent = "swipe up";
 
 /* keys */
 addEventListener("keydown", (e) => {

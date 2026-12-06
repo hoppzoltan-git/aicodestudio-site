@@ -14,6 +14,13 @@ import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
+import { GTAOPass } from "three/addons/postprocessing/GTAOPass.js";
+import { BokehPass } from "three/addons/postprocessing/BokehPass.js";
+import { EXRLoader } from "three/addons/loaders/EXRLoader.js";
+
+// CC0 assets (HDRI and normal maps) from pmndrs/assets, served by jsDelivr as base64 modules
+const ASSETS = "https://cdn.jsdelivr.net/npm/@pmndrs/assets@1.7.0/";
 
 const canvas = document.getElementById("room");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -24,8 +31,8 @@ const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPrefere
 renderer.setPixelRatio(Math.min(devicePixelRatio || 1, small() ? 1.25 : 1.75));
 renderer.setSize(innerWidth, innerHeight, false);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.05;
+renderer.toneMapping = THREE.AgXToneMapping;
+renderer.toneMappingExposure = 1.0;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 RectAreaLightUniformsLib.init();
@@ -38,7 +45,7 @@ const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.02, 4
 
 /* ---------- helpers ---------- */
 const std = (color, rough = 0.7, metal = 0, extra = {}) =>
-  new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal, ...extra });
+  new THREE.MeshPhysicalMaterial({ color, roughness: rough, metalness: metal, ...extra });
 function add(geo, mat, x = 0, y = 0, z = 0, { cast = true, receive = true, parent = scene } = {}) {
   const m = new THREE.Mesh(geo, mat);
   m.position.set(x, y, z);
@@ -97,16 +104,16 @@ const knitTex = canvasTex(256, 256, (x, w, h) => {
 const M = {
   wall: std("#1a1e25", 0.95),
   floor: std("#ffffff", 0.55, 0, { map: floorTex }),
-  wood: std("#ffffff", 0.45, 0, { map: woodTex }),
-  metal: std("#1c1f24", 0.35, 0.8),
+  wood: std("#ffffff", 0.42, 0, { map: woodTex, clearcoat: 0.35, clearcoatRoughness: 0.35 }),
+  metal: std("#2a2e35", 0.3, 0.9),
   black: std("#0d0f12", 0.5, 0.2),
   plastic: std("#22262c", 0.6),
   keycap: std("#2b2f36", 0.55),
-  fabric: std("#25292f", 0.95),
-  hoodie: std("#343a42", 0.95, 0, { bumpMap: knitTex, bumpScale: 0.6 }),
-  skin: std("#c89478", 0.6),
-  hair: std("#ffffff", 0.55, 0, { map: hairTex, bumpMap: hairTex, bumpScale: 1.2 }),
-  mug: std("#e8e4dc", 0.35),
+  fabric: std("#25292f", 0.95, 0, { sheen: 0.6, sheenRoughness: 0.8, sheenColor: new THREE.Color("#5a6270") }),
+  hoodie: std("#343a42", 0.95, 0, { bumpMap: knitTex, bumpScale: 0.6, sheen: 0.8, sheenRoughness: 0.7, sheenColor: new THREE.Color("#6b7684") }),
+  skin: std("#c89478", 0.55, 0, { sheen: 0.3, sheenColor: new THREE.Color("#e8b8a0"), thickness: 0.4 }),
+  hair: std("#8a7564", 0.5, 0, { map: hairTex, bumpMap: hairTex, bumpScale: 1.2, sheen: 1, sheenRoughness: 0.35, sheenColor: new THREE.Color("#8a6a52") }),
+  mug: std("#e8e4dc", 0.2, 0, { clearcoat: 1, clearcoatRoughness: 0.1 }),
   leaf: std("#2f5a2c", 0.7, 0, { side: THREE.DoubleSide }),
   pot: std("#6b4a3a", 0.8),
   paper: std("#d9d4c9", 0.9),
@@ -302,7 +309,7 @@ const torso = add(new THREE.LatheGeometry(torsoProfile, 48), M.hoodie, 0, 0, 0, 
 torso.scale.set(1.12, 1, 0.7); torso.rotation.x = -0.1;
 // shoulders and hood
 for (const s of [-1, 1]) add(new THREE.SphereGeometry(0.085, 24, 16), M.hoodie, s * 0.19, 1.06, 0.03, { parent: person });
-const hood = add(new THREE.TorusGeometry(0.09, 0.055, 16, 32), M.hoodie, 0, 1.16, 0.05, { parent: person }); hood.rotation.x = Math.PI / 2 - 0.35; hood.scale.set(1.2, 1, 1.1);
+const hood = add(new THREE.TorusGeometry(0.085, 0.034, 16, 32), M.hoodie, 0, 1.15, 0.05, { parent: person }); hood.rotation.x = Math.PI / 2 - 0.35; hood.scale.set(1.2, 1, 1.05);
 // neck, head, ears, hair
 add(new THREE.CylinderGeometry(0.045, 0.05, 0.1, 20), M.skin, 0, 1.18, 0.02, { parent: person });
 const head = add(new THREE.SphereGeometry(0.1, 40, 32), M.skin, 0, 1.33, 0.0, { parent: person }); head.scale.set(0.95, 1.18, 1.05);
@@ -334,7 +341,7 @@ const dustGeo = new THREE.BufferGeometry();
 const dustPos = new Float32Array(500 * 3);
 for (let i = 0; i < 500; i++) { dustPos[i * 3] = (rnd() - 0.5) * 0.9; dustPos[i * 3 + 1] = 0.8 + rnd() * 0.7; dustPos[i * 3 + 2] = -0.3 + rnd() * 0.7; }
 dustGeo.setAttribute("position", new THREE.BufferAttribute(dustPos, 3));
-const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({ color: "#b8cfff", size: 0.0025, transparent: true, opacity: 0.22, depthWrite: false }));
+const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({ color: "#b8cfff", size: 0.0025, transparent: true, opacity: 0.1, depthWrite: false }));
 scene.add(dust);
 
 scene.add(new THREE.HemisphereLight("#2a3550", "#0a0806", 0.5));
@@ -347,12 +354,67 @@ const rimLight = new THREE.PointLight("#b8f35a", 0.35, 1.6, 2);
 rimLight.position.set(0.45, 1.35, 0.55);
 scene.add(rimLight);
 
-/* ---------- post-processing: a soft bloom on the screen and lamp ---------- */
+/* ---------- image-based light: a real apartment HDRI, dimmed for night ---------- */
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environmentIntensity = 0.08;
+import(ASSETS + "hdri/apartment.exr.js").then(({ default: url }) => {
+  new EXRLoader().load(url, (tex) => {
+    tex.mapping = THREE.EquirectangularReflectionMapping;
+    scene.environment = pmrem.fromEquirectangular(tex).texture;
+    tex.dispose();
+  });
+}).catch(() => {});
+
+/* ---------- surface detail: CC0 normal maps ---------- */
+const texLoader = new THREE.TextureLoader();
+function normalMap(id, mats, repeat, scale = 1) {
+  import(ASSETS + `normals/${id}.webp.js`).then(({ default: url }) => {
+    texLoader.load(url, (t) => {
+      t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(repeat, repeat);
+      for (const m of mats) { m.normalMap = t; m.normalScale.set(scale, scale); m.needsUpdate = true; }
+    });
+  }).catch(() => {});
+}
+normalMap("0004", [M.wood], 3, 0.35);       // wood grain
+normalMap("0012", [M.floor], 6, 0.4);       // floor boards
+normalMap("0014", [M.hoodie], 2, 0.8);      // crumpled cotton
+normalMap("0027", [M.fabric], 10, 0.6);     // chair mesh
+normalMap("0016", [M.hair], 4, 0.9);        // hair strands
+normalMap("0020", [M.wall], 4, 0.25);       // plaster
+
+/* ---------- post-processing: AO, bloom, depth of field, film ---------- */
 const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
-const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.6, 0.55, 0.78);
+const heavy = !small();
+let gtao = null, bokeh = null;
+if (heavy) {
+  gtao = new GTAOPass(scene, camera, innerWidth, innerHeight);
+  gtao.output = GTAOPass.OUTPUT.Default;
+  gtao.blendIntensity = 0.9;
+  gtao.updateGtaoMaterial({ radius: 0.12, distanceExponent: 1.5, thickness: 1, scale: 1 });
+  composer.addPass(gtao);
+}
+const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.55, 0.5, 0.8);
 composer.addPass(bloom);
+if (heavy) {
+  bokeh = new BokehPass(scene, camera, { focus: 2.2, aperture: 0.0018, maxblur: 0.006 });
+  composer.addPass(bokeh);
+}
 composer.addPass(new OutputPass());
+const film = new ShaderPass({
+  uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uGrain: { value: 0.05 }, uVig: { value: 0.55 }, uCA: { value: 0.0025 } },
+  vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }",
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float uTime, uGrain, uVig, uCA; varying vec2 vUv;
+    float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233)) + uTime*13.)*43758.5453); }
+    void main(){
+      vec2 d = vUv - .5;
+      vec3 c = vec3(texture2D(tDiffuse, vUv + d*uCA).r, texture2D(tDiffuse, vUv).g, texture2D(tDiffuse, vUv - d*uCA).b);
+      c *= 1. - uVig*dot(d,d)*1.6;
+      c += (h(vUv*1000.) - .5) * uGrain;
+      gl_FragColor = vec4(c, 1.);
+    }`,
+});
+composer.addPass(film);
 
 /* ---------- camera path: wide → closer → over the left shoulder → into the screen ---------- */
 const KEYS = [
@@ -385,6 +447,7 @@ function resize() {
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, small() ? 1.25 : 1.75));
   renderer.setSize(innerWidth, innerHeight, false);
   composer.setSize(innerWidth, innerHeight);
+  if (gtao) gtao.setSize(innerWidth, innerHeight);
   camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
 }
 addEventListener("resize", resize);
@@ -422,6 +485,13 @@ function frame(now) {
   const p = dustGeo.attributes.position;
   for (let i = 0; i < p.count; i++) { let y = p.getY(i) + dt * 0.006; if (y > 1.7) y = 0.75; p.setY(i, y); }
   p.needsUpdate = true;
+
+  // keep the subject sharp: focus on the person, then on the screen
+  if (bokeh) {
+    const focusPoint = camT < 2.4 ? new THREE.Vector3(0, 1.2, 0.95) : new THREE.Vector3(0, SCREEN_Y, SCREEN_Z);
+    bokeh.uniforms.focus.value = camera.position.distanceTo(camT > 1.6 && camT < 2.4 ? new THREE.Vector3(0, SCREEN_Y, SCREEN_Z) : focusPoint);
+  }
+  film.uniforms.uTime.value = t % 100;
 
   composer.render();
   requestAnimationFrame(frame);
