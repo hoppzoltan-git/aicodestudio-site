@@ -1,11 +1,12 @@
-// Photoreal office: one photo, a camera that glides through it scene by scene,
-// and the monitor's own screen masked out and gently brought to life.
-// Everything that moves is a CSS transform or opacity, so it runs on the GPU.
+// Photoreal office in two depth layers: the room, and the person + chair in front.
+// Scrolling moves a camera through the photo; the near layer moves further than
+// the room, so the shot has real depth (parallax). On desktop the mouse adds a
+// gentle look-around. Only transforms move, so the GPU does the work.
 // If the photo can't load, the real-time 3D room (scene3d.js) takes over.
 
 const PHOTO = {
-  // Monitor screen corners in the photo, clockwise from top-left, as fractions.
-  screen: [[0.2345, 0.2805], [0.5645, 0.2895], [0.5635, 0.627], [0.2350, 0.637]],
+  // Where the foreground cut-out sits in the full photo (fractions).
+  fg: { x0: 0.37625, y0: 0.0514665, x1: 0.9375, y1: 1.0 },
   // Camera per scene: point of the photo to centre (fx, fy) and zoom (1 = cover).
   keys: [
     { fx: 0.50, fy: 0.50, z: 1.00 }, // wide: room + person
@@ -13,63 +14,59 @@ const PHOTO = {
     { fx: 0.47, fy: 0.47, z: 1.85 }, // over the left shoulder
     { fx: 0.40, fy: 0.458, z: 2.9 }, // into the screen
   ],
-  // Portrait phones see a narrow slice of the photo, so they get their own path.
   keysPortrait: [
     { fx: 0.66, fy: 0.45, z: 1.00 },
     { fx: 0.58, fy: 0.45, z: 1.12 },
     { fx: 0.40, fy: 0.45, z: 1.22 },
     { fx: 0.40, fy: 0.458, z: 1.30 },
   ],
+  // Extra move of the near layer per scene, as fractions of the photo (dx, dy)
+  // and scale: as the camera pushes past the shoulder, the person slides out of
+  // frame faster than the room behind.
+  depth: [
+    { dx: 0.000, dy: 0.000, s: 1.00 },
+    { dx: 0.012, dy: 0.008, s: 1.03 },
+    { dx: 0.028, dy: 0.022, s: 1.06 },
+    { dx: 0.090, dy: 0.060, s: 1.16 },
+  ],
   mobileShiftY: 0.10,
+  pointer: { bg: 6, fg: 22 }, // px of mouse look-around per layer
 };
 
 const wrap = document.getElementById("photo");
 const cam = wrap && wrap.querySelector(".ph-cam");
-const img = wrap && wrap.querySelector("img");
-const scr = wrap && wrap.querySelector(".ph-screen");
+const bgw = wrap && wrap.querySelector(".ph-bgw");
+const fgw = wrap && wrap.querySelector(".ph-fgw");
+const fgp = wrap && wrap.querySelector(".ph-fgp");
+const bg = wrap && wrap.querySelector(".ph-bg");
+const fg = wrap && wrap.querySelector(".ph-fg");
 
 function fallback() {
   if (wrap) wrap.remove();
   import("/scene3d.js");
 }
 
-// Map a w×h box onto a quad (four [x, y] corners).
-function homography(w, h, dst) {
-  const src = [[0, 0], [w, 0], [w, h], [0, h]];
-  const A = [], b = [];
-  for (let i = 0; i < 4; i++) {
-    const [x, y] = src[i], [u, v] = dst[i];
-    A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); b.push(u);
-    A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); b.push(v);
-  }
-  for (let c = 0; c < 8; c++) {
-    let p = c; for (let r = c + 1; r < 8; r++) if (Math.abs(A[r][c]) > Math.abs(A[p][c])) p = r;
-    [A[c], A[p]] = [A[p], A[c]]; [b[c], b[p]] = [b[p], b[c]];
-    for (let r = 0; r < 8; r++) if (r !== c) {
-      const f = A[r][c] / A[c][c];
-      for (let k = c; k < 8; k++) A[r][k] -= f * A[c][k];
-      b[r] -= f * b[c];
-    }
-  }
-  const [a, b2, c2, d, e, f, g, hh] = b.map((v, i) => v / A[i][i]);
-  return [a, d, 0, g, b2, e, 0, hh, 0, 0, 1, 0, c2, f, 0, 1];
-}
+const loaded = (img) => new Promise((res, rej) => {
+  if (img.complete && img.naturalWidth) return res();
+  img.addEventListener("load", res, { once: true });
+  img.addEventListener("error", rej, { once: true });
+});
 
-if (!wrap || !img) fallback();
+if (!wrap || !bg || !fg) fallback();
 else {
   let scene = 0, ready = false, W = 0, H = 0;
-  const SW = 1000, SH = 1000; // the screen layer's own box; matrix3d warps it onto the monitor
 
-  // Size the photo once to "cover" the viewport; scenes only change a transform.
   function size() {
     const vw = innerWidth, vh = innerHeight;
-    const iw = img.naturalWidth, ih = img.naturalHeight;
+    const iw = bg.naturalWidth, ih = bg.naturalHeight;
     const cover = Math.max(vw / iw, vh / ih);
     W = Math.round(iw * cover); H = Math.round(ih * cover);
     cam.style.width = W + "px"; cam.style.height = H + "px";
-    scr.style.width = SW + "px"; scr.style.height = SH + "px";
-    const q = PHOTO.screen.map(([x, y]) => [x * W, y * H]);
-    scr.style.transform = `matrix3d(${homography(SW, SH, q).join(",")})`;
+    const b = PHOTO.fg;
+    Object.assign(fg.style, {
+      left: b.x0 * W + "px", top: b.y0 * H + "px",
+      width: (b.x1 - b.x0) * W + "px", height: (b.y1 - b.y0) * H + "px",
+    });
     move();
   }
 
@@ -78,30 +75,47 @@ else {
     const vw = innerWidth, vh = innerHeight;
     const portrait = vh > vw;
     const keys = portrait ? PHOTO.keysPortrait : PHOTO.keys;
-    const k = keys[Math.min(scene, keys.length - 1)];
+    const i = Math.min(scene, keys.length - 1);
+    const k = keys[i];
     const s = k.z, sw = W * s, sh = H * s;
     let tx = vw / 2 - k.fx * sw;
     let ty = vh * (portrait && scene < 3 ? 0.5 - PHOTO.mobileShiftY : 0.5) - k.fy * sh;
     tx = Math.min(0, Math.max(vw - sw, tx));
     ty = Math.min(0, Math.max(vh - sh, ty));
     cam.style.transform = `translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0) scale(${s})`;
-    wrap.dataset.scene = String(Math.min(scene, 3));
+    const d = PHOTO.depth[i];
+    fgw.style.transform = `translate3d(${(d.dx * W).toFixed(1)}px,${(d.dy * H).toFixed(1)}px,0) scale(${d.s})`;
+    wrap.dataset.scene = String(i);
   }
 
   function setScene(n) { scene = n; move(); }
   window.SCENE3D = { setScene };
 
-  function start() {
+  Promise.all([loaded(bg), loaded(fg)]).then(() => {
     ready = true;
     document.documentElement.classList.add("has-3d", "has-photo");
     const m = /scene-(\d)/.exec(location.hash);
     scene = m ? +m[1] : 0;
     size();
     requestAnimationFrame(() => wrap.classList.add("on"));
-  }
-  if (img.complete && img.naturalWidth) start();
-  else { img.addEventListener("load", start, { once: true }); img.addEventListener("error", fallback, { once: true }); }
+  }, fallback);
 
   let rt;
   addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(size, 120); });
+
+  // Mouse look-around (desktop only): eased in one rAF loop that sleeps when still.
+  if (matchMedia("(pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let tx = 0, ty = 0, x = 0, y = 0, running = false;
+    const step = () => {
+      x += (tx - x) * 0.08; y += (ty - y) * 0.08;
+      const P = PHOTO.pointer;
+      bgw.style.transform = `translate3d(${(-x * P.bg).toFixed(2)}px,${(-y * P.bg).toFixed(2)}px,0)`;
+      fgp.style.transform = `translate3d(${(-x * P.fg).toFixed(2)}px,${(-y * P.fg * 0.6).toFixed(2)}px,0)`;
+      if (Math.abs(tx - x) + Math.abs(ty - y) > 0.001) requestAnimationFrame(step); else running = false;
+    };
+    addEventListener("pointermove", (e) => {
+      tx = e.clientX / innerWidth - 0.5; ty = e.clientY / innerHeight - 0.5;
+      if (!running) { running = true; requestAnimationFrame(step); }
+    }, { passive: true });
+  }
 }
