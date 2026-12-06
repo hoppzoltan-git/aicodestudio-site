@@ -181,3 +181,6 @@ body[data-scene="3"] .crt,body[data-scene="4"] .crt,body[data-scene="5"] .crt{op
 html:not(.stage-mode) .scene{flex-direction:column;justify-content:center;align-items:stretch}
 html:not(.stage-mode) #room{opacity:.45}
 @media (max-width:900px){.story-copy{padding-right:0;max-width:none}}
+/* inside the screen the 3D room softens behind the content */
+#room{transition:filter 1.2s var(--ease)}
+body[data-scene="3"] #room,body[data-scene="4"] #room,body[data-scene="5"] #room{filter:blur(2px) brightness(.5)}

@@ -14,12 +14,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body data-scene="0">
 
 <a class="skip" href="#scene-3" data-go="3">Skip to products</a>
 
-<!-- An office at night, ray-marched and drawn in code characters (office.js) -->
+<!-- A late-night office, rendered live in 3D (scene3d.js, three.js) -->
 <canvas id="room" aria-hidden="true"></canvas>
 <div class="crt" aria-hidden="true"></div>
 
@@ -51,7 +52,7 @@
         </div>
       </div>
     </div>
-    <p class="room-cap mono r" style="--i:4" aria-hidden="true">// no images. this room is math, drawn in code.<br>// scroll to get closer.</p>
+    <p class="room-cap mono r" style="--i:4" aria-hidden="true">// rendered live in your browser.<br>// scroll to get closer.</p>
   </section>
 
   <section class="scene story" id="scene-1" data-cmd="date  # 23:04" aria-label="The late night">
@@ -151,7 +152,7 @@
 </nav>
 <div class="hint mono" id="hint" aria-hidden="true">scroll ↓</div>
 
-<script src="/office.js" defer></script>
 <script src="/main.js" defer></script>
+<script type="module" src="/scene3d.js"></script>
 </body>
 </html>

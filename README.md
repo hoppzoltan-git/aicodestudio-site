@@ -1,6 +1,6 @@
 # AI Code Studio — website
 
-One-screen site for AI Code Studio. An office at night, drawn live in code characters: a person sits with their back to us at a workstation. Each scroll moves the camera closer; the third one goes over their left shoulder and into the monitor, where the rest of the site lives. On phones and short screens it falls back to snap scrolling.
+One-screen site for AI Code Studio. A late-night office rendered live in 3D: a person in a hoodie sits with their back to us at a workstation. Each scroll moves the camera closer; the third one goes over their left shoulder and into the monitor, where the rest of the site lives. On phones and short screens it falls back to snap scrolling.
 
 Plain HTML, CSS and JavaScript. No build step.
 
@@ -9,7 +9,7 @@ Plain HTML, CSS and JavaScript. No build step.
 - `index.html` — markup of the six scenes (three in the room, three inside the screen)
 - `styles.css` — design tokens from the AI Code Studio design system, layout and animations
 - `main.js` — scene switching and the product shelf
-- `office.js` — the 3D office: a signed-distance scene ray-marched in WebGL and drawn as code characters (no images or 3D models), plus the camera path
+- `scene3d.js` — the 3D office (three.js 0.170, loaded from jsDelivr): room, desk, lit monitor with a live editor, the person, lights, bloom and the camera path
 - `favicon.svg` — the AI Code Studio mark
 
 ## Before launch
