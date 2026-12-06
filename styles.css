@@ -167,7 +167,7 @@ html:not(.stage-mode) .hud{display:none}
 /* the code office */
 #room{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
 .stage-mode .story{align-items:flex-end;padding-bottom:96px}
-.story-copy{max-width:520px;padding:28px 28px 28px 0;background:radial-gradient(120% 120% at 0% 100%,rgba(14,17,22,.92) 40%,rgba(14,17,22,0) 75%)}
+.story-copy{max-width:520px;padding:28px 28px 28px 0;text-shadow:0 1px 2px rgba(0,0,0,.6),0 0 24px rgba(0,0,0,.55)}
 .story h2{font-size:clamp(30px,3.4vw,44px)}
 .room-cap{position:absolute;right:clamp(16px,4vw,48px);bottom:84px;margin:0;font-size:12px;line-height:18px;color:var(--ink-muted);text-align:right}
 html:not(.stage-mode) .room-cap{position:static;text-align:left;margin:20px clamp(16px,4vw,48px) 0}
@@ -190,7 +190,7 @@ body[data-scene="3"] #room,body[data-scene="4"] #room,body[data-scene="5"] #room
   html:not(.stage-mode) #room{opacity:1}
   html:not(.stage-mode) .story{justify-content:flex-end;padding-bottom:40px}
   html:not(.stage-mode) .story .wrap{padding:0}
-  html:not(.stage-mode) .story-copy{padding:96px clamp(16px,4vw,48px) 8px;background:linear-gradient(to top,rgba(7,9,13,.97) 0%,rgba(7,9,13,.9) 60%,rgba(7,9,13,0) 100%)}
+  html:not(.stage-mode) .story-copy{padding:96px clamp(16px,4vw,48px) 8px}
   html:not(.stage-mode) .room-cap{display:none}
   html:not(.stage-mode) .screen{background:rgba(7,9,13,.55)}
 }
@@ -202,7 +202,7 @@ body[data-scene="3"] #room,body[data-scene="4"] #room,body[data-scene="5"] #room
   .stage-mode .scene{padding:76px 0 20px}
   .stage-mode .story{align-items:flex-end;padding-bottom:24px}
   .stage-mode .story .wrap{padding:0}
-  .stage-mode .story-copy{max-width:none;padding:110px 18px 8px;background:linear-gradient(to top,rgba(7,9,13,.97) 0%,rgba(7,9,13,.9) 58%,rgba(7,9,13,0) 100%)}
+  .stage-mode .story-copy{max-width:none;padding:110px 18px 8px}
   .stage-mode .room-cap,.stage-mode .dots,.stage-mode .hud{display:none}
   .stage-mode .screen{background:rgba(7,9,13,.55)}
   .stage-mode h1{font-size:40px}
@@ -242,7 +242,8 @@ body[data-scene="3"] #room,body[data-scene="4"] #room,body[data-scene="5"] #room
 #photo.on{opacity:1}
 html.has-photo #room{display:none}
 .ph-cam{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;backface-visibility:hidden;transition:transform 1.25s cubic-bezier(.65,0,.25,1)}
-#photo::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.6))}
+#photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,7,10,.72) 0%,rgba(5,7,10,.35) 38%,rgba(5,7,10,0) 62%),radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.6))}
+@media (max-width:900px){#photo::after{background:linear-gradient(0deg,rgba(5,7,10,.88) 0%,rgba(5,7,10,.55) 30%,rgba(5,7,10,0) 55%),radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.6))}}
 .ph-dim{position:absolute;inset:0;background:#07090c;opacity:0;transition:opacity 1.1s var(--ease)}
 body[data-scene="3"] .ph-dim,body[data-scene="4"] .ph-dim,body[data-scene="5"] .ph-dim{opacity:.55}
 
