@@ -19,13 +19,8 @@
 
 <a class="skip" href="#scene-1">Skip to products</a>
 
-<!-- Decorative brand blocks: they move between scenes -->
-<div class="art" aria-hidden="true">
-  <div class="blk blk-signal"></div>
-  <div class="blk blk-beam"></div>
-  <div class="blk blk-ink"></div>
-  <div class="blk blk-soft"></div>
-</div>
+<!-- A human skull, ray-marched and drawn in code characters (skull.js) -->
+<canvas id="skull" aria-hidden="true"></canvas>
 
 <header class="top">
   <a class="brand" href="#scene-0" data-go="0">
@@ -54,10 +49,7 @@
           <a class="btn btn-ghost" href="#scene-2" data-go="2">Start free</a>
         </div>
       </div>
-      <div class="term r" style="--i:2" aria-hidden="true">
-        <div class="term-bar"><i></i><i></i><i></i><span class="mono">~/studio</span></div>
-        <div class="term-body mono" id="heroTerm"></div>
-      </div>
+      <p class="skull-cap mono r" style="--i:4" aria-hidden="true">// no images. a skull made of math,<br>// drawn in code. move your mouse.</p>
     </div>
   </section>
 
@@ -84,14 +76,14 @@
           <a class="btn btn-primary" id="freeKitLink" href="#" rel="noopener">Get the free kit</a>
           <span class="mono note">delivered by email · unsubscribe anytime</span>
         </div>
+        <ul class="list mono r" style="--i:3" aria-label="What is inside">
+          <li><span>+</span> discovery call checklist</li>
+          <li><span>+</span> scope &amp; proposal prompts</li>
+          <li><span>+</span> follow-up &amp; objection replies</li>
+          <li><span>+</span> site map &amp; first-draft copy prompt</li>
+          <li><span>+</span> "I'm stuck" helper prompt</li>
+        </ul>
       </div>
-      <ul class="list mono r" style="--i:3" aria-label="What is inside">
-        <li><span>+</span> discovery call checklist</li>
-        <li><span>+</span> scope &amp; proposal prompts</li>
-        <li><span>+</span> follow-up &amp; objection replies</li>
-        <li><span>+</span> site map &amp; first-draft copy prompt</li>
-        <li><span>+</span> "I'm stuck" helper prompt</li>
-      </ul>
     </div>
   </section>
 
@@ -138,6 +130,7 @@
 </nav>
 <div class="hint mono" id="hint" aria-hidden="true">scroll ↓</div>
 
+<script src="/skull.js" defer></script>
 <script src="/main.js" defer></script>
 </body>
 </html>

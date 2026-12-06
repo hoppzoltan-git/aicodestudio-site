@@ -163,3 +163,13 @@ html:not(.stage-mode) .art{opacity:.35}
   .js .r{opacity:1;transform:none}
 }
 html:not(.stage-mode) .hud{display:none}
+
+/* the code skull */
+#skull{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
+.hero{grid-template-columns:minmax(0,560px) 1fr}
+.skull-cap{position:absolute;right:clamp(16px,4vw,48px);bottom:84px;margin:0;font-size:12px;line-height:18px;color:var(--ink-muted);text-align:right}
+html:not(.stage-mode) .skull-cap{position:static;text-align:left;margin-top:28px}
+@media (max-width:900px){.hero{grid-template-columns:1fr}}
+.split{grid-template-columns:minmax(0,620px) 1fr}
+.split .list{margin-top:28px;max-width:520px}
+@media (max-width:900px){.split{grid-template-columns:1fr}}

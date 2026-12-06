@@ -68,6 +68,7 @@ function go(n, { fromScroll = false } = {}) {
   const prev = current;
   current = n;
   document.body.dataset.scene = n;
+  if (window.SKULL) window.SKULL.setScene(n);
   scenes.forEach((s, i) => {
     s.classList.toggle("active", i === n);
     s.classList.toggle("leaving-up", stage && i === prev && n > prev);
@@ -187,45 +188,9 @@ function renderDetail() {
 function select(i, focus) {
   selected = i; renderList(); renderDetail();
   if (focus) list.children[i].focus();
-  heroDemo.jump(i);
 }
-
-/* ---------- hero terminal: installs each kit in turn ---------- */
-const term = document.getElementById("heroTerm");
-const heroDemo = (() => {
-  let idx = 0, timer = null, token = 0;
-  const sleep = (ms) => new Promise((r) => (timer = setTimeout(r, ms)));
-  async function run(my) {
-    while (my === token) {
-      const p = PRODUCTS[idx];
-      const cmd = `aics install ${p.id}`;
-      term.innerHTML = `<span class="p">$</span> <span class="cmd"></span><i class="caret"></i>`;
-      const c = term.querySelector(".cmd");
-      for (let k = 1; k <= cmd.length; k++) {
-        if (my !== token) return;
-        c.textContent = cmd.slice(0, k);
-        await sleep(reduced ? 0 : 45);
-      }
-      term.querySelector(".caret").remove();
-      const add = (cls, text) => { const d = document.createElement("div"); d.className = cls; d.textContent = text; term.appendChild(d); };
-      await sleep(reduced ? 0 : 300);
-      add("dim", `resolving ${p.id}@latest …`);
-      for (const line of p.out) { await sleep(reduced ? 0 : 260); if (my !== token) return; add("ok", `+ ${line}`); }
-      await sleep(reduced ? 0 : 300);
-      add("", p.result);
-      const last = document.createElement("div"); last.innerHTML = `<span class="p">$</span> <i class="caret"></i>`; term.appendChild(last);
-      await sleep(reduced ? 6000 : 3200);
-      idx = (idx + 1) % PRODUCTS.length;
-    }
-  }
-  return {
-    start() { token++; run(token); },
-    jump(i) { idx = i; clearTimeout(timer); token++; run(token); },
-  };
-})();
 
 /* ---------- boot ---------- */
 document.getElementById("freeKitLink").href = CONFIG.freeKitUrl;
 renderList(); renderDetail();
 applyMode();
-heroDemo.start();

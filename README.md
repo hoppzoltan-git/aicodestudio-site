@@ -8,7 +8,8 @@ Plain HTML, CSS and JavaScript. No build step.
 
 - `index.html` — markup of the four scenes
 - `styles.css` — design tokens from the AI Code Studio design system, layout and animations
-- `main.js` — scene switching, product shelf, terminal animation
+- `main.js` — scene switching and the product shelf
+- `skull.js` — the hero: a human skull ray-marched in WebGL and drawn in code characters (no images or 3D models)
 - `favicon.svg` — the AI Code Studio mark
 
 ## Before launch
