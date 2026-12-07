@@ -1,3 +1,5 @@
+@font-face{font-family:"Geist";src:url("/fonts/Geist-Variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url("/fonts/GeistMono-Variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
 /* AI Code Studio — tokens from the AI Code Studio design system (dark theme) */
 :root{
   --surface:#0E1116; --surface-raised:#161B22; --line:#2A313C;
@@ -295,3 +297,6 @@ body[data-scene="3"] .ph-dim,body[data-scene="4"] .ph-dim,body[data-scene="5"] .
 .ph-fg{position:absolute;display:block}
 .ph-fgw{transform-origin:70% 100%;transition:transform 1.25s cubic-bezier(.65,0,.25,1)}
 @media (prefers-reduced-motion:reduce){.ph-cam,.ph-fgw{transition:none}}
+
+.tier-note{margin:18px 0 0;font-size:12px;color:var(--ink-muted);text-align:center}
+.tier-note a{color:inherit}
