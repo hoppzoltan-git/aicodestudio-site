@@ -6,7 +6,7 @@
  */
 const CONFIG = {
   // Gumroad links of the WP Ship Kit plans (Custom is a quote by email)
-  checkout: { core: "#", pro: "#" },
+  checkout: { core: "https://codestudio1.gumroad.com/l/wp-ship-kit-core", pro: "#" },
 };
 
 const PRODUCTS = [
