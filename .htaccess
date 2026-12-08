@@ -1,5 +1,8 @@
 # AI Code Studio – aicodestudio.eu (Apache / LiteSpeed hosting)
 
+# 0. Serve the static site first (a WordPress install may sit in the same folder)
+DirectoryIndex index.html index.php
+
 # 1. Always HTTPS, and without "www."
 RewriteEngine On
 RewriteCond %{HTTPS} !=on [OR]
