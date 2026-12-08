@@ -43,7 +43,7 @@ const fg = wrap && wrap.querySelector(".ph-fg");
 
 function fallback() {
   if (wrap) wrap.remove();
-  import("/scene3d.js");
+  import("./scene3d.js");
 }
 
 const loaded = (img) => new Promise((res, rej) => {

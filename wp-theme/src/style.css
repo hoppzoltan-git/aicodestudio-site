@@ -1,0 +1,13 @@
+/*
+Theme Name: AI Code Studio
+Theme URI: https://aicodestudio.eu/
+Author: AI Code Studio
+Author URI: https://aicodestudio.eu/
+Description: The aicodestudio.eu landing page and legal pages as a WordPress theme. Built from the static site by wp-theme/build.py; edit the HTML source, not these templates.
+Version: 1.0.0
+Requires at least: 6.0
+Requires PHP: 7.4
+Text Domain: aicodestudio
+*/
+
+/* The real styles are in styles.css (landing page) and legal.css (legal pages). */

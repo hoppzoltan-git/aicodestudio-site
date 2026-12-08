@@ -37,3 +37,10 @@ Then open http://localhost:8000.
 ## Deploy
 
 Vercel, as a static site (no framework, no build command). Every push to `main` deploys once the repository is connected to the Vercel project.
+
+## WordPress theme
+
+`python3 wp-theme/build.py` turns the static pages into the WordPress theme
+`dist/aicodestudio-theme.zip` (front page, legal pages, 404). Edit the HTML
+files, not the generated PHP. `wp-theme/htaccess-wordpress` is the `.htaccess`
+for the WordPress folder (HTTPS, old .html addresses, headers, WordPress rules).
