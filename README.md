@@ -12,6 +12,10 @@ Plain HTML, CSS and JavaScript. No build step.
 - `scene3d.js` — the 3D office (three.js 0.170, loaded from jsDelivr): room, desk, lit monitor with a live editor, the person, lights, bloom and the camera path
 - `favicon.svg` — the AI Code Studio mark
 
+## Hosting
+
+Upload everything except `.git`, `.gitignore` and `README.md` into the web folder (usually `public_html`). `.htaccess` (hidden file!) forces https without www, sets security and cache headers and the 404 page.
+
 ## Before launch
 
 In `main.js`, replace the `#` links with the real Gumroad URLs:
