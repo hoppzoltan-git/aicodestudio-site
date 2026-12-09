@@ -40,6 +40,16 @@ function aics_activate() {
 }
 add_action( 'after_switch_theme', 'aics_activate' );
 
+// /favicon.ico: serve the theme's icon instead of the WordPress logo.
+remove_action( 'do_favicon', 'do_favicon' );
+add_action(
+	'do_favicon',
+	function () {
+		wp_safe_redirect( AICS_URI . '/favicon.ico', 301 );
+		exit;
+	}
+);
+
 /* 2. Keep the front end lean -------------------------------------------- */
 
 // The templates have their own <title>, canonical and meta tags.

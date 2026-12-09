@@ -25,7 +25,8 @@ DIST = ROOT / "dist"
 OUT = DIST / "aicodestudio"
 
 ASSETS = ["styles.css", "legal.css", "main.js", "photo.js", "scene3d.js",
-          "favicon.svg", "office-bg.webp", "office-fg.webp", "og.jpg"]
+          "favicon.svg", "favicon.ico", "apple-touch-icon.png", "icon-192.png",
+          "icon-512.png", "site.webmanifest", "office-bg.webp", "office-fg.webp", "og.jpg"]
 PAGES = {
     "index.html": "front-page.php",
     "terms.html": "page-terms.php",
