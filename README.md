@@ -20,7 +20,7 @@ Upload everything except `.git`, `.gitignore` and `README.md` into the web folde
 
 In `main.js`, replace the `#` links with the real Gumroad URLs:
 
-- `CONFIG.checkout.core / .pro` — the two WP Ship Kit plans (Custom opens an email to aicodestudio@gmail.com)
+- `CONFIG.checkout.core / .pro` — the two WP Ship Kit plans (Custom opens an email to aicodestudio01@gmail.com)
 
 ## Add a new product
 
