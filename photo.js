@@ -94,8 +94,7 @@ else {
   Promise.all([loaded(bg), loaded(fg)]).then(() => {
     ready = true;
     document.documentElement.classList.add("has-3d", "has-photo");
-    const m = /scene-(\d)/.exec(location.hash);
-    scene = m ? +m[1] : 0;
+    scene = +document.body.dataset.scene || 0; // set by main.js from the address
     size();
     requestAnimationFrame(() => wrap.classList.add("on"));
   }, fallback);

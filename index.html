@@ -20,7 +20,7 @@
 </head>
 <body data-scene="0">
 
-<a class="skip" href="#scene-3" data-go="3">Skip to products</a>
+<a class="skip" href="#kits" data-go="3">Skip to products</a>
 
 <!-- A late-night office, rendered live in 3D (scene3d.js, three.js) -->
 <canvas id="room" aria-hidden="true"></canvas>
@@ -28,36 +28,36 @@
 <div class="crt" aria-hidden="true"></div>
 
 <header class="top">
-  <a class="brand" href="#scene-0" data-go="0">
+  <a class="brand" href="#start" data-go="0">
     <svg width="30" height="30" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="52" height="52" rx="12"/><path d="M19 22l10 10-10 10"/><path d="M33 44h8l6-8"/><path d="M42 36h5v5"/></svg>
     <span>AI Code Studio</span>
   </a>
   <nav class="nav" aria-label="Main">
-    <a href="#scene-3" data-go="3">Products</a>
-    <a href="#scene-4" data-go="4">Pricing</a>
-    <a href="#scene-5" data-go="5">How we build</a>
-    <a class="btn btn-primary" href="#scene-4" data-go="4">Get WP Ship Kit</a>
+    <a href="#kits" data-go="3">Products</a>
+    <a href="#pricing" data-go="4">Pricing</a>
+    <a href="#how-we-build" data-go="5">How we build</a>
+    <a class="btn btn-primary" href="#pricing" data-go="4">Get WP Ship Kit</a>
   </nav>
 </header>
 
 <main class="stage" id="stage">
 
   <!-- Scenes 0–2: the camera walks up to the desk -->
-  <section class="scene story" id="scene-0" data-cmd="aics --hello" aria-label="Introduction">
+  <section class="scene story" id="start" data-cmd="aics --hello" aria-label="Introduction">
     <div class="wrap">
       <div class="story-copy">
         <p class="eyebrow r" style="--i:0">// a studio for practical AI tools</p>
         <h1 class="r" style="--i:1">Ship real work<br>with AI.</h1>
         <p class="lead r" style="--i:2">Kits of tested prompts, scripts and templates for freelancers who want to build, deliver and get paid.</p>
         <div class="row r" style="--i:3">
-          <a class="btn btn-primary" href="#scene-3" data-go="3">Browse the kits</a>
+          <a class="btn btn-primary" href="#kits" data-go="3">Browse the kits</a>
         </div>
       </div>
     </div>
     <p class="room-cap mono r" style="--i:4" aria-hidden="true">// 23:04, somewhere.<br>// scroll to get closer.</p>
   </section>
 
-  <section class="scene story" id="scene-1" data-cmd="date  # 23:04" aria-label="The late night">
+  <section class="scene story" id="late-night" data-cmd="date  # 23:04" aria-label="The late night">
     <div class="wrap">
       <div class="story-copy">
         <p class="eyebrow r" style="--i:0">// 23:04</p>
@@ -67,7 +67,7 @@
     </div>
   </section>
 
-  <section class="scene story" id="scene-2" data-cmd="aics install wp-ship-kit" aria-label="Over the shoulder">
+  <section class="scene story" id="over-the-shoulder" data-cmd="aics install wp-ship-kit" aria-label="Over the shoulder">
     <div class="wrap">
       <div class="story-copy">
         <p class="eyebrow r" style="--i:0">// 23:05</p>
@@ -78,7 +78,7 @@
   </section>
 
   <!-- Scenes 3–5: inside the screen -->
-  <section class="scene screen" id="scene-3" data-cmd="aics list --kits" aria-label="Products">
+  <section class="scene screen" id="kits" data-cmd="aics list --kits" aria-label="Products">
     <div class="wrap">
       <p class="eyebrow r" style="--i:0">// the shelf</p>
       <h2 class="r" style="--i:1">One studio. Many kits.</h2>
@@ -89,7 +89,7 @@
     </div>
   </section>
 
-  <section class="scene screen" id="scene-4" data-cmd="aics plans wp-ship-kit" aria-label="Pricing">
+  <section class="scene screen" id="pricing" data-cmd="aics plans wp-ship-kit" aria-label="Pricing">
     <div class="wrap">
       <p class="eyebrow r" style="--i:0">// wp ship kit · pricing</p>
       <h2 class="r" style="--i:1">Pick how far you want to go.</h2>
@@ -132,7 +132,7 @@
     </div>
   </section>
 
-  <section class="scene screen" id="scene-5" data-cmd="aics --principles" aria-label="How we build">
+  <section class="scene screen" id="how-we-build" data-cmd="aics --principles" aria-label="How we build">
     <div class="wrap">
       <p class="eyebrow r" style="--i:0">// how we build</p>
       <div class="cols">

@@ -16,7 +16,7 @@ const PRODUCTS = [
     features: ["61 tested prompts", "Scripts + GitHub template", "AI chatbot module", "Client negotiation playbook"],
     out: ["61 prompts", "scripts + github template", "ai chatbot module", "client playbook"],
     result: "ready: your first client site this weekend.",
-    cta: "See the plans", href: "#scene-4", go: 4,
+    cta: "See the plans", href: "#pricing", go: 4,
     note: "Core $49.99 · Pro $99.99 · Custom on request",
   },
   {
@@ -43,6 +43,14 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 // every screen size uses scene-by-scene paging; plain scrolling is only the no-JavaScript fallback
 const stageQuery = matchMedia("all");
 const scenes = [...document.querySelectorAll(".scene")];
+// Scene from the address: #pricing etc.; old #scene-4 links still work.
+const sceneFromHash = () => {
+  const h = decodeURIComponent(location.hash.slice(1));
+  const i = scenes.findIndex((s) => s.id === h);
+  if (i >= 0) return i;
+  const m = /^scene-(\d)$/.exec(h);
+  return m ? Math.min(+m[1], scenes.length - 1) : 0;
+};
 const dots = [...document.querySelectorAll(".dots button")];
 const hudCount = document.getElementById("hudCount");
 const hudCmd = document.getElementById("hudCmd");
@@ -78,7 +86,7 @@ function go(n, { fromScroll = false } = {}) {
   hudCount.textContent = `${pad(n + 1)} / ${pad(scenes.length)}`;
   typeInto(hudCmd, scenes[n].dataset.cmd);
   if (n > 0) hint.classList.add("gone");
-  if (stage) history.replaceState(null, "", n === 0 ? location.pathname : `#scene-${n}`);
+  if (stage) history.replaceState(null, "", n === 0 ? location.pathname : `#${scenes[n].id}`);
   else if (!fromScroll) scenes[n].scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
 }
 const step = (d) => { if (locked) return; locked = true; go(current + d); setTimeout(() => (locked = false), 850); };
@@ -137,12 +145,14 @@ scenes.forEach((s) => io.observe(s));
 function applyMode() {
   const stage = stageQuery.matches;
   root.classList.toggle("stage-mode", stage);
-  const start = Number((location.hash.match(/scene-(\d)/) || [])[1] || 0);
+  const start = sceneFromHash();
   current = -1;
   go(stage ? start : Math.max(0, current), { fromScroll: true });
   if (!stage) scenes.forEach((s) => (s.inert = false));
 }
 stageQuery.addEventListener("change", applyMode);
+// typed or Back/Forward to another #address on the same page
+addEventListener("hashchange", () => go(sceneFromHash()));
 
 /* ---------- product shelf ---------- */
 const list = document.getElementById("pkgList");
