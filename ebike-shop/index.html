@@ -7,8 +7,8 @@
   <meta name="description" content="Turn it, ride it and build your own Murmur One in 3D. A concept shop by AI Code Studio.">
   <meta name="theme-color" content="#1c6373">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231c6373'/%3E%3Cg fill='none' stroke='%23f5b400' stroke-width='2.6'%3E%3Ccircle cx='9.5' cy='19' r='4.6'/%3E%3Ccircle cx='22.5' cy='19' r='4.6'/%3E%3Cpath d='M9.5 19l5-8h6l2 8M14.500 19l6-8'/%3E%3C/g%3E%3C/svg%3E">
-  <script type="module" crossorigin src="/assets/index-DOe5ccDL.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-DQ5ua2AH.css">
+  <script type="module" crossorigin src="/assets/index--zb5GFaQ.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-D3tfXyzn.css">
 </head>
 <body>
   <a class="skip" href="#build">Skip to the configurator</a>
@@ -19,15 +19,37 @@
   </header>
 
   <canvas id="stage" tabindex="0" role="img" aria-label="3D view of the Murmur One. Drag or use the left and right arrow keys to turn it."></canvas>
+  <div class="pins">
+    <button type="button" data-pin="battery hero" data-act="battery">Battery</button>
+    <button type="button" data-pin="light hero" data-act="lamp">Light</button>
+    <button type="button" data-pin="bell hero" data-act="bell">Bell</button>
+    <span data-pin="motor apart">Hub motor</span>
+    <span data-pin="battery apart">Battery</span>
+    <span data-pin="belt apart">Belt drive</span>
+    <span data-pin="saddle apart">Saddle</span>
+    <span data-pin="brake apart">Brake</span>
+  </div>
+  <div class="hud" hidden>
+    <p class="hud-speed"><span data-speed>0</span> km/h</p>
+    <p class="hud-parcels" role="status"><span data-parcels>0</span> of 10 parcels</p>
+    <p class="hud-help">Steer with the pointer, your finger or the arrow keys. Catch the parcels, miss the cones.</p>
+    <div class="hud-buttons"><button type="button" class="ghost" id="bell">Ring the bell</button><button type="button" class="primary" id="stop">Stop riding</button></div>
+  </div>
   <p class="no3d" hidden>Your browser can't show the 3D view. You can still build and price your bike below.</p>
 
   <main>
     <section id="top" data-shot="hero" class="hero">
       <h1>Cross town without a sound.</h1>
       <div class="ride-row">
-        <button type="button" class="primary" id="ride">Hold to ride</button>
-        <p class="speed" aria-live="off"><span data-speed>0</span> km/h</p>
-        <p class="hint">Drag the bike to turn it</p>
+        <button type="button" class="primary" id="ride">Ride it through town</button>
+        <p class="hint">Turn the bike, tap its parts</p>
+      </div>
+    </section>
+
+    <section id="apart" data-shot="apart" class="right">
+      <div class="copy">
+        <h2>Nothing glued, nothing hidden</h2>
+        <p>Every part unbolts with ordinary tools. Keep scrolling and the bike puts itself back together.</p>
       </div>
     </section>
 
@@ -81,6 +103,7 @@
   <dialog id="cart" aria-labelledby="cart-title">
     <div class="cart-head"><h2 id="cart-title">Cart</h2><button type="button" data-close>Close</button></div>
     <ul data-items></ul>
+    <p data-discount></p>
     <p data-total></p>
     <button type="button" class="primary" data-checkout>Go to checkout</button>
     <p data-note role="status"></p>
