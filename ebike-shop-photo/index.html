@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Murmur One – a quiet electric city bike</title>
+  <meta name="description" content="Turn it, ride it and build your own Murmur One in 3D. A concept shop by AI Code Studio.">
+  <meta name="theme-color" content="#1c6373">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231c6373'/%3E%3Cg fill='none' stroke='%23f5b400' stroke-width='2.6'%3E%3Ccircle cx='9.5' cy='19' r='4.6'/%3E%3Ccircle cx='22.5' cy='19' r='4.6'/%3E%3Cpath d='M9.5 19l5-8h6l2 8M14.500 19l6-8'/%3E%3C/g%3E%3C/svg%3E">
+  <script type="module" crossorigin src="/assets/index-Dw7HiDCl.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-BCRlitkg.css">
+</head>
+<body>
+  <a class="skip" href="#build">Skip to the configurator</a>
+  <header>
+    <a class="logo" href="#top">Murmur</a>
+    <nav aria-label="Main"><a href="#motor">Motor</a><a href="#battery">Battery</a><a href="#build">Build yours</a></nav>
+    <button type="button" class="cart-open" data-open-cart>Cart <span data-count>0</span></button>
+  </header>
+
+  <canvas id="stage" tabindex="0" role="img" aria-label="3D view of the Murmur One. Drag or use the left and right arrow keys to turn it."></canvas>
+  <div class="pins">
+    <button type="button" data-pin="battery hero" data-act="battery">Battery</button>
+    <button type="button" data-pin="light hero" data-act="lamp">Light</button>
+    <button type="button" data-pin="bell hero" data-act="bell">Bell</button>
+    <span data-pin="motor apart">Hub motor</span>
+    <span data-pin="battery apart">Battery</span>
+    <span data-pin="belt apart">Belt drive</span>
+    <span data-pin="saddle apart">Saddle</span>
+    <span data-pin="brake apart">Brake</span>
+  </div>
+  <p class="no3d" hidden>Your browser can't show the 3D view. You can still build and price your bike below.</p>
+
+  <main>
+    <section id="top" data-shot="hero" class="hero">
+      <h1>Cross town without a sound.</h1>
+      <div class="ride-row">
+        <button type="button" class="primary" id="ride">Switch to night</button>
+        <p class="hint">Turn the bike, tap its parts</p>
+      </div>
+    </section>
+
+    <section id="apart" data-shot="apart" class="right">
+      <div class="copy">
+        <h2>Nothing glued, nothing hidden</h2>
+        <p>Every part unbolts with ordinary tools. Keep scrolling and the bike puts itself back together.</p>
+      </div>
+    </section>
+
+    <section id="motor" data-shot="motor" class="right">
+      <div class="copy">
+        <h2>The motor hides in the back wheel</h2>
+        <p>It adds to your push and stops when you stop. At a red light you hear the street, not the bike.</p>
+        <p>A belt replaces the chain, so there's no oil on your trousers.</p>
+      </div>
+    </section>
+
+    <section id="battery" data-shot="battery" class="left">
+      <div class="copy">
+        <h2>Take the battery upstairs</h2>
+        <p>It slides out of the frame in one move. Leave the bike in the yard and charge from any socket.</p>
+        <button type="button" class="ghost" id="slide" aria-pressed="true">Put the battery back</button>
+      </div>
+    </section>
+
+    <section id="light" data-shot="light" class="left">
+      <div class="copy">
+        <h2>It sees the road before you do</h2>
+        <p>The front and rear lights run from the main battery. They come on by themselves at dusk.</p>
+      </div>
+    </section>
+
+    <section id="build" data-shot="build" class="right build">
+      <form class="copy" id="config">
+        <h2>Build yours</h2>
+        <fieldset><legend>Colour <span data-paint-name></span></legend><div class="swatches" data-group="paints"></div></fieldset>
+        <fieldset><legend>Frame</legend><div class="chips" data-group="frames"></div></fieldset>
+        <fieldset><legend>Battery <span data-range></span></legend><div class="chips" data-group="batteries"></div></fieldset>
+        <fieldset><legend>Extras</legend><div class="chips" data-group="extras"></div></fieldset>
+        <div class="buy"><output data-price></output><button type="submit" class="primary">Add to cart</button></div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <h2>The numbers</h2>
+    <dl>
+      <div><dt>Weight</dt><dd>19.4 kg with the 360 Wh battery</dd></div>
+      <div><dt>Motor</dt><dd>250 W in the rear hub, assists to 25 km/h</dd></div>
+      <div><dt>Charging</dt><dd>4 hours from empty to full</dd></div>
+      <div><dt>Brakes</dt><dd>Hydraulic discs, front and rear</dd></div>
+      <div><dt>Fits riders</dt><dd>158 to 196 cm</dd></div>
+    </dl>
+    <p>Murmur is an invented brand and this is a demo: nothing here is for sale. The street and the leather are photographed, from Poly Haven (CC0). Design and build by <a href="https://aicodestudio.eu">AI Code Studio</a>.</p>
+  </footer>
+
+  <dialog id="cart" aria-labelledby="cart-title">
+    <div class="cart-head"><h2 id="cart-title">Cart</h2><button type="button" data-close>Close</button></div>
+    <ul data-items></ul>
+    <p data-total></p>
+    <button type="button" class="primary" data-checkout>Go to checkout</button>
+    <p data-note role="status"></p>
+  </dialog>
+</body>
+</html>
