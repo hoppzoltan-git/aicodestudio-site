@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Halfpast – sunglasses for an hour of the day</title>
+  <meta name="description" content="Drag the sun across the sky and see how each pair handles it. A 3D concept shop by AI Code Studio.">
+  <meta name="theme-color" content="#2f86d6">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23ffc24a'/%3E%3Cpath d='M4 14h24M5 14a5.500 5.500 0 0 0 11 0M16 14a5.500 5.500 0 0 0 11 0' fill='%23241a3a' stroke='%23241a3a' stroke-width='2'/%3E%3C/svg%3E">
+  <script type="module" crossorigin src="/assets/index-DGadQCxJ.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-B0b2Rz0r.css">
+</head>
+<body>
+  <a class="skip" href="#choose">Skip to the shop</a>
+  <header>
+    <a class="logo" href="#hour">Halfpast</a>
+    <button type="button" class="cart-open" data-open-cart>Cart <span data-count>0</span></button>
+  </header>
+
+  <canvas id="stage" tabindex="0" role="img" aria-label="3D view of the sunglasses on sand. Drag or use the left and right arrow keys to turn them."></canvas>
+  <p class="no3d" hidden>Your browser can't show the 3D view. You can still choose a pair below.</p>
+
+  <main>
+    <section id="hour" data-shot="hour" class="hero">
+      <div>
+        <h1>What time is your sun?</h1>
+        <p class="clock" data-clock>13:05</p>
+      </div>
+      <div class="day">
+        <input type="range" id="sun" min="6.5" max="20.5" step="0.0833" value="13.083" aria-label="Time of day">
+        <div class="day-ends"><span>Sunrise</span><span>Move the sun</span><span>Sunset</span></div>
+      </div>
+    </section>
+
+    <section id="choose" data-shot="choose" class="choose">
+      <form class="copy" id="config">
+        <h2>Pick your hour</h2>
+        <fieldset><legend class="sr">Model</legend><div class="models" data-group="models"></div></fieldset>
+        <p data-text></p>
+        <fieldset><legend>Frame <span data-finish></span></legend><div class="swatches" data-group="finishes"></div></fieldset>
+        <fieldset><legend>Lens <span data-lens></span></legend><div class="swatches" data-group="lenses"></div></fieldset>
+        <button type="button" class="link" id="fold" aria-pressed="false">Fold the arms</button>
+        <div class="buy"><output data-price></output><button type="submit" class="primary">Add to cart</button></div>
+      </form>
+    </section>
+
+    <section id="through" data-shot="through" class="through">
+      <div class="copy">
+        <h2>Now look through them</h2>
+        <div class="tints" data-tints role="group" aria-label="Lens colour"></div>
+        <p data-note-lens></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div><h2>Size and care</h2>
+      <dl>
+        <div><dt data-size-name></dt><dd data-size></dd></div>
+        <div><dt>Lenses</dt><dd>UV400, scratch-resistant on both sides</dd></div>
+        <div><dt>Frame</dt><dd>Cellulose acetate with five-barrel hinges</dd></div>
+        <div><dt>In the box</dt><dd>Hard case and a cleaning cloth</dd></div>
+      </dl>
+    </div>
+    <p>Halfpast is an invented brand and this is a demo: nothing here is for sale. Never look straight at the sun, not even with sunglasses. Design and build by <a href="https://aicodestudio.eu">AI Code Studio</a>.</p>
+  </footer>
+
+  <dialog id="cart" aria-labelledby="cart-title">
+    <div class="cart-head"><h2 id="cart-title">Cart</h2><button type="button" data-close>Close</button></div>
+    <ul data-items></ul>
+    <p data-total></p>
+    <button type="button" class="primary" data-checkout>Go to checkout</button>
+    <p data-note role="status"></p>
+  </dialog>
+</body>
+</html>
