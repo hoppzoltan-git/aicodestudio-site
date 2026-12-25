@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Murmur Ridge – an electric mountain bike</title>
+  <meta name="description" content="Turn it, take it apart and build your own Murmur Ridge in 3D. A concept shop by AI Code Studio.">
+  <meta name="theme-color" content="#1e241c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231e241c'/%3E%3Cg fill='none' stroke='%23d9e2cf' stroke-width='2.6'%3E%3Ccircle cx='9.5' cy='19' r='4.6'/%3E%3Ccircle cx='22.5' cy='19' r='4.6'/%3E%3Cpath d='M9.5 19l5-8h6l2 8M14.500 19l6-8'/%3E%3C/g%3E%3C/svg%3E">
+  <script type="module" crossorigin src="/assets/index-BFSLS9yW.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-DlB6Tabl.css">
+</head>
+<body>
+  <a class="skip" href="#build">Skip to the configurator</a>
+  <header>
+    <a class="logo" href="#top">Murmur</a>
+    <nav aria-label="Main"><a href="#motor">Motor</a><a href="#battery">Battery</a><a href="#build">Build yours</a></nav>
+    <button type="button" class="cart-open" data-open-cart>Cart <span data-count>0</span></button>
+  </header>
+
+  <canvas id="stage" tabindex="0" role="img" aria-label="3D view of the Murmur Ridge. Drag or use the left and right arrow keys to turn it."></canvas>
+  <div class="pins">
+    <button type="button" data-pin="battery hero" data-act="battery">Battery</button>
+    <button type="button" data-pin="light hero" data-act="lamp">Light</button>
+    <button type="button" data-pin="wheel hero" data-act="front">Spin</button>
+    <span data-pin="motor apart">Hub motor</span>
+    <span data-pin="battery apart">Battery</span>
+    <span data-pin="fork apart">Air fork</span>
+    <span data-pin="crank apart">Cranks</span>
+    <span data-pin="gears apart">Gears</span>
+    <span data-pin="seat apart">Saddle</span>
+  </div>
+  <div id="explore" hidden role="group" aria-label="3D view controls">
+    <button type="button" id="done" class="primary">Done</button>
+    <div class="tools">
+      <label for="pull">Take apart</label>
+      <input type="range" id="pull" min="0" max="100" value="0">
+      <button type="button" data-night>Night</button>
+      <button type="button" data-zoom="0.75" aria-label="Zoom in">+</button>
+      <button type="button" data-zoom="1.33" aria-label="Zoom out">−</button>
+    </div>
+  </div>
+  <p class="no3d" hidden>Your browser can't show the 3D view. You can still build and price your bike below.</p>
+
+  <main>
+    <section id="top" data-shot="hero" class="hero">
+      <h1>Climb it twice before lunch.</h1>
+      <div class="ride-row">
+        <button type="button" class="primary" data-explore>Explore in 3D</button>
+        <button type="button" class="ghost" data-night>Night</button>
+        <p class="hint">Drag to walk around it, tap its parts</p>
+      </div>
+    </section>
+
+    <section id="apart" data-shot="apart" class="right">
+      <div class="copy">
+        <h2>Every part comes off</h2>
+        <p>Service it in your own garage. Keep scrolling and the bike puts itself back together.</p>
+        <button type="button" class="ghost" data-explore>Take it apart yourself</button>
+      </div>
+    </section>
+
+    <section id="fork" data-shot="fork" class="left">
+      <div class="copy">
+        <h2>120 mm between you and the roots</h2>
+        <p>The air fork takes the hit before your hands do. Lean on it and watch it dive.</p>
+        <button type="button" class="ghost" id="press">Push it down</button>
+      </div>
+    </section>
+
+    <section id="motor" data-shot="motor" class="right">
+      <div class="copy">
+        <h2>The push comes from the back wheel</h2>
+        <p>The motor sits in the hub and adds to every turn of the pedals. The chain and gears stay ordinary, so any bike shop can service them.</p>
+        <p>Tap the wheel to spin it.</p>
+      </div>
+    </section>
+
+    <section id="battery" data-shot="battery" class="left">
+      <div class="copy">
+        <h2>Turn the key, take the battery inside</h2>
+        <p>600 Wh, about 55 km of mixed trail. The muddy bike can stay in the shed while it charges.</p>
+        <button type="button" class="ghost" id="slide" aria-pressed="true">Put the battery back</button>
+      </div>
+    </section>
+
+    <section id="light" data-shot="light" class="left">
+      <div class="copy">
+        <h2>The last descent can wait for dark</h2>
+        <p>The front and rear lights run from the main battery, so there's nothing extra to charge.</p>
+      </div>
+    </section>
+
+    <section id="build" data-shot="build" class="right build">
+      <form class="copy" id="config">
+        <h2>Build yours</h2>
+        <fieldset><legend>Colour <span data-paint-name></span></legend><div class="swatches" data-group="paints"></div></fieldset>
+        <fieldset><legend>Tyres</legend><div class="chips" data-group="tyres"></div></fieldset>
+        <fieldset><legend>Size <span data-fits></span></legend><div class="chips" data-group="sizes"></div></fieldset>
+        <fieldset><legend>Extras</legend><div class="chips" data-group="extras"></div></fieldset>
+        <div class="buy"><output data-price></output><button type="submit" class="primary">Add to cart</button></div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <h2>The numbers</h2>
+    <dl>
+      <div><dt>Weight</dt><dd>21.6 kg with the battery</dd></div>
+      <div><dt>Motor</dt><dd>250 W in the rear hub, assists to 25 km/h</dd></div>
+      <div><dt>Charging</dt><dd>5 hours from empty to full</dd></div>
+      <div><dt>Brakes</dt><dd>Hydraulic discs, front and rear</dd></div>
+      <div><dt>Fits riders</dt><dd>158 to 196 cm</dd></div>
+    </dl>
+    <p>Murmur is an invented brand and this is a demo: nothing here is for sale. The 3D bike is based on “<a href="https://sketchfab.com/3d-models/1d9270f82a34460e928709bbf7709d56">Mountain bike</a>” by niilo.poutanen, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; we removed the labels, repainted it, split it into parts and added a motor, a battery and lights. The woods come from Poly Haven (CC0). Design and build by <a href="https://aicodestudio.eu">AI Code Studio</a>.</p>
+  </footer>
+
+  <dialog id="cart" aria-labelledby="cart-title">
+    <div class="cart-head"><h2 id="cart-title">Cart</h2><button type="button" data-close>Close</button></div>
+    <ul data-items></ul>
+    <p data-total></p>
+    <button type="button" class="primary" data-checkout>Go to checkout</button>
+    <p data-note role="status"></p>
+  </dialog>
+</body>
+</html>
